@@ -1,0 +1,26 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+version = '0.1.0'
+group = 'org.polyfrost.oneclient'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+repositories { mavenCentral() }
+neoForge {
+    version = '21.1.268'
+    runs { client { client() } }
+    mods { oneclientneo { sourceSet sourceSets.main } }
+}
+sourceSets.test.resources.srcDir('../src/test/resources')
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+test { useJUnitPlatform() }
+jar {
+    from('../LICENSE.md')
+    into('META-INF/source') {
+        from('src/main/java')
+        from('build.gradle','settings.gradle','README.md')
+    }
+}

@@ -1,0 +1,19 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="GPL-3.0"
+[[mods]]
+modId="oneclientneo"
+version="0.1.0"
+displayName="OneClient Neo (unofficial)"
+authors="Polyfrost contributors, liamhumes195 fork"
+description="Client menu and optional read-only Modrinth update checks."
+[[dependencies.oneclientneo]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+side="CLIENT"
+[[dependencies.oneclientneo]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,21.2)"
+side="CLIENT"
